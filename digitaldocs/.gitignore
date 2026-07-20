@@ -1,0 +1,12 @@
+# Local Netlify folder
+.netlify
+
+# Local tunnel / tooling
+tools/
+frontend/dist.zip
+frontend/dist/
+**/venv/
+**/__pycache__/
+*.pyc
+farmer-card/backend/data/
+farmer-card/backend/python/

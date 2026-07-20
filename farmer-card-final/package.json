@@ -1,0 +1,73 @@
+{
+  "name": "mera-kisan-card-generator",
+  "version": "1.0.0",
+  "description": "Convert Farmer Registry PDFs into printable Kisan Cards",
+  "main": "electron/main.js",
+  "author": "Mera Kisan",
+  "license": "MIT",
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && python -m venv venv && venv\\Scripts\\pip install -r requirements.txt",
+    "dev:backend": "cd backend && venv\\Scripts\\python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:electron": "electron .",
+    "dev": "concurrently -k \"npm run dev:backend\" \"npm run dev:frontend\" \"wait-on http://127.0.0.1:8000/api/health http://localhost:5173 && npm run dev:electron\"",
+    "build:frontend": "cd frontend && npm run build",
+    "build:win": "npm run build:frontend && electron-builder --win --x64",
+    "build:portable": "npm run build:frontend && electron-builder --win portable --x64",
+    "build": "npm run build:win"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.merakisan.cardgenerator",
+    "productName": "Mera Kisan Card Generator",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!venv/**",
+          "!__pycache__/**",
+          "!**/*.pyc",
+          "!local_tessdata/**",
+          "!*.log"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Farmer Card.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Mera Kisan Card Generator"
+    }
+  }
+}

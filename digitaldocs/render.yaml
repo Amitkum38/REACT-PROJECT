@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: digitaldocs-card-api
+    runtime: docker
+    plan: free
+    region: oregon
+    rootDir: farmer-card/backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: OCR_DPI
+        value: "180"
+      - key: OCR_MAX_PAGES
+        value: "2"
+      - key: FAST_EXTRACT
+        value: "1"
+      - key: ENABLE_OCR
+        value: "0"

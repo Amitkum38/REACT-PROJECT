@@ -1,0 +1,10 @@
+# Keep local venv / caches out of the image
+venv/
+python/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+data/
+local_tessdata/
+.git/

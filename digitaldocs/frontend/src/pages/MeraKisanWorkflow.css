@@ -1,0 +1,269 @@
+/* Mera Kisan — same dark dashboard look as Ayushman SchemeWorkflow */
+
+.mk-alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.mk-alert ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.mk-alert--error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+.mk-alert--warn {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fcd34d;
+}
+
+.mk-alert code {
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.mk-alert-dismiss {
+  background: none;
+  border: 0;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.mk-alert-dismiss:hover {
+  opacity: 1;
+}
+
+.mk-process-panel {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.mk-process-panel h2 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.mk-process-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.mk-section-title {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.mk-photo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.mk-photo-box {
+  width: 80px;
+  height: 90px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  display: grid;
+  place-items: center;
+  color: var(--text-mute);
+  font-size: 11px;
+}
+
+.mk-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mk-photo-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.mk-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+}
+
+.mk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mk-field--full {
+  grid-column: 1 / -1;
+}
+
+.mk-field label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.mk-req {
+  color: #fbbf24;
+  margin-left: 4px;
+}
+
+.mk-field input,
+.mk-field textarea,
+.mk-field select {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.mk-field input:focus,
+.mk-field textarea:focus,
+.mk-field select:focus {
+  border-color: rgba(79, 157, 255, 0.55);
+  background: rgba(31, 111, 235, 0.08);
+}
+
+.mk-field input.is-warn,
+.mk-field textarea.is-warn,
+.mk-field select.is-warn {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.mk-field-err {
+  margin: 0;
+  font-size: 11px;
+  color: #fca5a5;
+}
+
+.mk-preview-block {
+  position: sticky;
+  top: 16px;
+}
+
+.mk-preview-faces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mk-preview-label {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.mk-preview-frame {
+  aspect-ratio: 482 / 309;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.mk-preview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.mk-preview-empty {
+  font-size: 12px;
+  color: var(--text-mute);
+  padding: 12px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .mk-process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mk-preview-block {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .mk-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .mk-preview-faces {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    display: flex;
+    gap: 10mm;
+    justify-content: center;
+  }
+
+  .mk-preview-label {
+    display: none !important;
+  }
+
+  .mk-preview-frame {
+    width: 85.6mm;
+    height: 53.98mm;
+    border: none;
+    border-radius: 0;
+  }
+}

@@ -1,0 +1,12 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+PyMuPDF==1.25.2
+pdfplumber==0.11.4
+Pillow==11.1.0
+reportlab==4.2.5
+opencv-python-headless==4.10.0.84
+numpy==2.2.1
+pytesseract==0.3.13
+pydantic==2.10.4
+qrcode[pil]==8.0
